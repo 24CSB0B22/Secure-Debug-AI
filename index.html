@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SecureDebug AI – Compiler Error Assistant</title>
+<link rel="stylesheet" href="src/styles.css">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="topbar-logo">
+    <div class="logo-icon">🛡️</div>
+    <div class="logo-text">Secure <span>Debug</span> AI</div>
+  </div>
+  <div class="topbar-center">
+    <div class="status-dot"><div class="dot"></div> Model Online</div>
+    <div class="week-badge">Week 6 · Chatbot Interface Design</div>
+  </div>
+  <div class="secure-badge">🔒 Secure Session</div>
+</div>
+
+<!-- BODY -->
+<div class="app-body">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sidebar-header">💬 Sample Scenarios</div>
+    <div class="scenario-list" id="scenarioList"></div>
+    <div class="flow-box">
+      <div class="flow-label">Flow:</div>
+      <div class="flow-step">User Query</div>
+      <div class="flow-step arrow">→ Error Detection</div>
+      <div class="flow-step arrow">→ Classification</div>
+      <div class="flow-step arrow">→ Secure Fix</div>
+    </div>
+  </div>
+
+  <!-- CHAT -->
+  <div class="chat-area">
+    <div class="chat-header">
+      <div>
+        <div class="chat-title">Compiler Error Assistant</div>
+        <div class="chat-subtitle">
+          <span>Secure</span> · <span>Meaningful</span> · <span>Context-aware Debugging</span>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div class="pipeline">
+          <span class="pipe-step active" id="pipe-query">Query</span>
+          <span class="pipe-arrow">›</span>
+          <span class="pipe-step inactive" id="pipe-detect">Detect</span>
+          <span class="pipe-arrow">›</span>
+          <span class="pipe-step inactive" id="pipe-classify">Classify</span>
+          <span class="pipe-arrow">›</span>
+          <span class="pipe-step inactive" id="pipe-fix">Fix</span>
+        </div>
+        <button class="clear-btn" onclick="clearChat()">Clear</button>
+      </div>
+    </div>
+
+    <div class="messages" id="messages"></div>
+
+    <div class="input-area">
+      <div class="quick-actions">
+        <button class="qa-btn" onclick="sendQuick('Explain simply')">💡 Explain simply</button>
+        <button class="qa-btn" onclick="sendQuick('Classify error')">🏷️ Classify error</button>
+        <button class="qa-btn" onclick="sendQuick('Show fix')">🔧 Show fix</button>
+        <button class="qa-btn" onclick="sendQuick('Security check')">🛡️ Security check</button>
+        <button class="qa-btn" onclick="sendQuick('Prevention tips')">📋 Prevention tips</button>
+      </div>
+      <div class="input-row">
+        <textarea
+          id="userInput"
+          class="input-box"
+          placeholder="Paste your compiler error here, or ask a question…"
+          rows="1"
+          onkeydown="handleKey(event)"
+          oninput="autoResize(this)"
+        ></textarea>
+        <button class="send-btn" id="sendBtn" onclick="sendMessage()">➤</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="src/errorDatabase.js"></script>
+<script src="src/errorDetector.js"></script>
+<script src="src/classifier.js"></script>
+<script src="src/securityFilter.js"></script>
+<script src="src/securityRules.js"></script>
+<script src="src/codeAnalyzer.js"></script>
+<script src="src/chatbot.js"></script>
+<script src="src/ui.js"></script>
+</body>
+</html>
